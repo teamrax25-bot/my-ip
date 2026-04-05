@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: canvas-premium-moderation-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python render_start.py
+    healthCheckPath: /
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
